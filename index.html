@@ -448,14 +448,14 @@ img,svg,video{max-width:100%}
     <p>Haz que tu local se recuerde. Servilleteros, números de mesa y placas QR con tu logo y tus colores: dan imagen profesional y te ayudan a conseguir más reseñas de tus clientes.</p>
     <label for="pack" class="pk">Elige tu pack
       <select id="pack">
-        <option value="0">Pack Básico · 198 €</option>
-        <option value="1">Pack Medio · 344,50 €</option>
-        <option value="2">Pack Grande · 422,50 €</option>
+        <option value="0">Pack Básico · 250 €</option>
+        <option value="1">Pack Medio · 350 €</option>
+        <option value="2">Pack Grande · 450 €</option>
       </select>
     </label>
     <div class="pkbox">
       <ul id="pkItems"></ul>
-      <div class="pkrow"><div><div class="note">Precio del pack</div><div class="price" id="pkPrice">198 €</div></div><div><div class="note">Plazo aproximado</div><div class="pkt" id="pkTime">1 semana y media</div></div></div>
+      <div class="pkrow"><div><div class="note">Precio del pack</div><div class="price" id="pkPrice">250 €</div></div><div><div class="note">Plazo aproximado</div><div class="pkt" id="pkTime">1 semana y media</div></div></div>
       <p class="note" id="pkUnit"></p>
       <div class="pkper">
         <div class="pkh">Personaliza tu pack</div>
@@ -605,7 +605,7 @@ $('cat').addEventListener('change',e=>{const sel=e.target.closest('.lsel');if(!s
 let cart=[];
 try{cart=JSON.parse(localStorage.getItem('gigi3d-cart')||'[]')}catch(e){cart=[]}
 function add(it){const f=cart.find(c=>c.name===it.name);if(f)f.q++;else cart.push({...it,q:1});render()}
-const PK=[{n:'Pack Básico',s:10,m:10,q:2,p:198,t:'1 semana y media'},{n:'Pack Medio',s:25,m:25,q:3,p:344.5,t:'3 a 4 semanas'},{n:'Pack Grande',s:30,m:30,q:5,p:422.5,t:'4 a 5 semanas'}];
+const PK=[{n:'Pack Básico',s:10,m:10,q:2,p:250,t:'1 semana y media'},{n:'Pack Medio',s:25,m:25,q:3,p:350,t:'3 a 4 semanas'},{n:'Pack Grande',s:30,m:30,q:5,p:450,t:'4 a 5 semanas'}];
 const showPk=()=>{const k=PK[$('pack').value];$('pkItems').innerHTML=`<li><i></i><b>${k.s}</b> servilleteros personalizados</li><li><i></i><b>${k.m}</b> números de mesa</li><li><i></i><b>${k.q}</b> placas con código QR para reseñas</li>`;$('pkPrice').textContent=k.p.toLocaleString('es-ES',{minimumFractionDigits:k.p%1?2:0,maximumFractionDigits:2})+' €';$('pkTime').textContent=k.t;const n=k.s+k.m+k.q;$('pkUnit').textContent=`${n} piezas · sale a ${(k.p/n).toLocaleString('es-ES',{maximumFractionDigits:2})} € por pieza`};
 $('pack').addEventListener('change',showPk);showPk();
 $('addNeg').onclick=()=>{const k=PK[$('pack').value];const nm=$('pkName').value.trim(),f=Math.max(1,parseInt($('pkFirst').value)||1);
@@ -654,7 +654,7 @@ const faqs=[
  ['¿Qué material usáis?','Todo se imprime en PLA, que da muy buen acabado y tiene muchísimos colores.'],
  ['¿Por qué algunos precios son «a consultar»?','Las figuras, colgadores y soportes de móvil dependen del modelo y el tamaño, así que te damos el precio exacto al ver lo que quieres.'],
  ['¿Cómo funcionan las litofanías?','Son piezas finas en las que tu foto aparece al ponerles luz detrás. Pequeña 15 €, mediana 25 € y grande 35 €.'],
- ['¿Hacéis pedidos para negocios?','Sí: servilleteros, números de mesa y placas QR, personalizados con el nombre, el logo y los colores de tu local. Hay tres packs: Básico por 198 €, Medio por 344,50 € y Grande por 422,50 €. Si necesitas otra cantidad, te hacemos presupuesto.']
+ ['¿Hacéis pedidos para negocios?','Sí: servilleteros, números de mesa y placas QR, personalizados con el nombre, el logo y los colores de tu local. Hay tres packs: Básico por 250 €, Medio por 350 € y Grande por 450 €. Si necesitas otra cantidad, te hacemos presupuesto.']
 ];
 $('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 }
